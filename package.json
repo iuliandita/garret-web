@@ -13,11 +13,11 @@
     "deploy": "bun scripts/deploy.mjs"
   },
   "dependencies": {
-    "astro": "7.4.7"
+    "astro": "7.5.4"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@tabler/icons": "3.62.0",
+    "@tabler/icons": "3.63.0",
     "typescript": "6.0.3",
     "wrangler": "4.177.0"
   }

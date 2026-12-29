@@ -17,7 +17,7 @@ To view the guide locally, run `python -m http.server 8000 --bind 127.0.0.1` fro
 
 ## Development
 
-Use Bun 1.5.0 and Node.js 22.23.4+ (Node 24 in CI).
+Use Bun 1.5.0 and Node.js 22.23.4+ (Node 26 in CI).
 
 ```sh
 bun install --frozen-lockfile
