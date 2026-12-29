@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "bun@1.4.2",
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "dev": "astro dev --host 127.0.0.1",
     "check": "astro check",
@@ -13,12 +13,12 @@
     "deploy": "bun scripts/deploy.mjs"
   },
   "dependencies": {
-    "astro": "7.3.5"
+    "astro": "7.5.4"
   },
   "devDependencies": {
-    "@astrojs/check": "0.9.10",
-    "@tabler/icons": "3.48.0",
+    "@astrojs/check": "0.9.12",
+    "@tabler/icons": "3.63.0",
     "typescript": "6.0.3",
-    "wrangler": "4.145.0"
+    "wrangler": "4.177.0"
   }
 }
