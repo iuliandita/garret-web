@@ -5,7 +5,7 @@ import { dirname, resolve } from 'node:path';
 import { checkOutput, contract } from './check-output.mjs';
 import { release } from '../src/data/releases.ts';
 
-const csp = `script-src 'self' 'sha256-${'A'.repeat(43)}='; base-uri 'none'; form-action 'none'; object-src 'none'`;
+const csp = `connect-src 'self' https://cloudflareinsights.com; script-src 'self' https://static.cloudflareinsights.com 'sha256-${'A'.repeat(43)}='; base-uri 'none'; form-action 'none'; object-src 'none'`;
 const securityMeta = `<meta content="${csp}" http-equiv="Content-Security-Policy">`;
 const assets = [release.checksumsUrl, release.signatureUrl, ...Object.values(release.platforms).flatMap(platform => platform.options.map(option => option.url))].filter(Boolean);
 
@@ -49,6 +49,9 @@ test.each([
   ['unsafe inline', 'index.html', html => html.replace("script-src 'self'", "script-src 'self' 'unsafe-inline'"), '/: CSP'],
   ['missing hash', 'index.html', html => html.replace(`'sha256-${'A'.repeat(43)}='`, ''), '/: CSP'],
   ['wildcard script source', 'index.html', html => html.replace("script-src 'self'", "script-src 'self' *"), '/: CSP'],
+  ['analytics script pinned to one file', 'index.html', html => html.replace('https://static.cloudflareinsights.com', 'https://static.cloudflareinsights.com/beacon.min.js'), '/: CSP'],
+  ['missing analytics script source', 'index.html', html => html.replace(' https://static.cloudflareinsights.com', ''), '/: CSP'],
+  ['missing analytics destination', 'index.html', html => html.replace(' https://cloudflareinsights.com', ''), '/: CSP'],
   ...['base-uri', 'form-action', 'object-src'].map(name => [name, 'index.html', html => html.replace(`${name} 'none'`, `${name} 'self'`), '/: CSP']),
   ['404 CSP', '404.html', html => html.replace(securityMeta, ''), '404: CSP'],
   ...['X-Frame-Options', 'X-Content-Type-Options', 'Referrer-Policy', 'Content-Security-Policy'].map(name => [name, '_headers', html => html.replace(new RegExp(`  ${name}:.*\\n`), ''), `headers: ${name}`]),
