@@ -22,7 +22,7 @@ function fixture(root) {
   }
   write('404.html', `<html><head><meta name=robots content="noindex, follow">${securityMeta}</head></html>`);
   write('_headers', readFileSync(new URL('../public/_headers', import.meta.url), 'utf8'));
-  write('robots.txt', `User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nDisallow: /\n\nSitemap: ${contract.origin}/sitemap.xml\n`);
+  write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${contract.origin}/sitemap.xml\n`);
   write('sitemap.xml', `<urlset>${contract.locales.flatMap(locale => contract.paths.map(path => `<url><loc>${contract.origin}${contract.pageUrl(locale, path)}</loc></url>`)).join('')}</urlset>`);
 }
 
