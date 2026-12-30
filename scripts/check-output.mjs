@@ -9,6 +9,8 @@ const releaseBase = `${contract.repository}/releases/download/${release.tag}/`;
 const releaseAssets = [release.checksumsUrl, release.signatureUrl, release.androidInstructionsUrl, ...Object.values(release.platforms).flatMap(platform => platform.options.map(option => option.url))].filter(url => url !== null);
 const publicHeaders = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');
 
+const analyticsScripts = 'https://static.cloudflareinsights.com';
+
 function underReleaseBase(value) {
   try {
     const filename = value.slice(releaseBase.length);
@@ -24,7 +26,9 @@ function validCsp(head, production) {
   const scripts = directives.get('script-src') ?? [];
   const hash = value => /^'sha(?:256-[A-Za-z0-9+/]{43}=|384-[A-Za-z0-9+/]{64}|512-[A-Za-z0-9+/]{86}==)'$/.test(value);
   return directives.size === entries.length && !entries.flat().includes("'unsafe-inline'") &&
-    scripts.includes("'self'") && scripts.some(hash) && scripts.every(value => hash(value) || value === "'self'" || (production && value === 'https://static.cloudflareinsights.com/beacon.min.js')) &&
+    scripts.includes("'self'") && scripts.some(hash) && scripts.every(value => hash(value) || value === "'self'" || (production && value === analyticsScripts)) &&
+    scripts.includes(analyticsScripts) === production &&
+    same(directives.get('connect-src') ?? [], production ? ["'self'", 'https://cloudflareinsights.com'] : []) &&
     ['base-uri', 'form-action', 'object-src'].every(name => same(directives.get(name) ?? [], ["'none'"]));
 }
 
