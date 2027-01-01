@@ -17,7 +17,7 @@
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@tabler/icons": "3.63.0",
+    "@tabler/icons": "3.65.0",
     "typescript": "6.0.3",
     "wrangler": "4.177.0"
   }
