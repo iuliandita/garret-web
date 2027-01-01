@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { copy, pageUrl } from '../src/content/index.ts';
+import { copy, pageUrl, sitePages } from '../src/content/index.ts';
 import { release } from '../src/data/releases.ts';
 
-export const contract = { locales: Object.keys(copy), pageUrl, paths: ['', 'downloads', 'guide', 'about'], origin: 'https://usegarret.com', repository: 'https://github.com/iuliandita/garret', releaseUrl: release.releaseUrl, softwareVersion: release.tag.slice(1), downloads: true };
+export const contract = { locales: Object.keys(copy), pageUrl, paths: sitePages, origin: 'https://usegarret.com', repository: 'https://github.com/iuliandita/garret', releaseUrl: release.releaseUrl, softwareVersion: release.tag.slice(1), downloads: true };
 const releaseBase = `${contract.repository}/releases/download/${release.tag}/`;
 const releaseAssets = [release.checksumsUrl, release.signatureUrl, release.androidInstructionsUrl, ...Object.values(release.platforms).flatMap(platform => platform.options.map(option => option.url))].filter(url => url !== null);
 const publicHeaders = readFileSync(new URL('../public/_headers', import.meta.url), 'utf8');

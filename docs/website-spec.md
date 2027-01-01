@@ -45,7 +45,7 @@ The visual guide opens on the selected Manuscript direction and lets the reviewe
 
 ### Home
 
-Navigation: The studio, Downloads, Guide, Source code. Language and theme controls remain compact and accessible.
+Navigation: Features, Downloads, Guide, Source code. Language and theme controls remain compact and accessible.
 
 Opening: "A writing studio for the whole novel." Supporting copy: "Your manuscript, characters, research, and revisions in one place. Write offline, without an account. Every feature is free." One primary download action and one link to explore the studio. Use a real editor screenshot, with descriptive alternative text and a larger-image view.
 
@@ -59,6 +59,15 @@ Lead with three core benefits: focused writing, connected story planning, and pr
 4. Prepare: Markdown, DOCX, EPUB, book design, front/back matter, covers, pen names, and platform-specific PDF proof availability.
 
 Then explain local ownership and manual backups, distinguish Android's library/scene editor from desktop capabilities, and offer platform downloads. A small footer links source, issue reporting, license, screenshot credits, and optional support. No invented testimonials, usage counts, awards, or comparison scores.
+
+The home page also names the four project types, links the three walkthroughs, and answers five common questions from the questions page.
+
+### Features, walkthroughs, and questions
+
+- Features lists the whole desktop app by stage of the work and states where Android or an operating system differs.
+- Three walkthroughs cover planning a novel, working with an editor in Word, and publishing. Each answers one search intent with real captures and states its limits.
+- Questions gives short answers about cost, privacy, AI, sync, import, and export. Visible text and structured data come from the same source.
+- German pages have German addresses. Every claim describes the published release; check the app at that tag before changing one. No competitor comparisons or invented usage claims.
 
 ### Downloads
 

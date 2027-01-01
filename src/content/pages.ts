@@ -2,6 +2,8 @@ export const pages = {
   en: {
     downloads: {
       title: 'Get garret for your device.',
+      documentTitle: 'Download for Linux, Windows, macOS, and Android',
+      metaDescription: 'Download garret, a free novel writing app, for Linux, Windows, macOS, or Android. Installers, portable archives, signed checksums, and install notes.',
       description: 'A place for your next chapter. Choose the build that fits your system.',
       alpha: 'Early alpha. Keep a backup of your work before trying a new version.',
       version: 'Current release',
@@ -69,6 +71,8 @@ export const pages = {
     guide: {
       contents: 'On this page',
       title: 'Start with a scene.',
+      documentTitle: 'Guide: install, import a draft, back up your book',
+      metaDescription: 'Install garret, create a book or import a Word draft, write the first scene, and keep an encrypted backup. Separate steps for desktop and Android.',
       description: 'Install garret, open a book, and keep a safe copy as you write.',
       install: 'Install garret',
       installText: 'Choose your device on the downloads page and install the package for your system. Portable archives remain available: extract the whole archive and keep its files together. To upgrade, close garret and install the newer package over the old one, after a backup. On Android, install the APK and read the Android instructions in the release.',
@@ -122,6 +126,8 @@ export const pages = {
     about: {
       contents: 'On this page',
       title: 'About garret.',
+      documentTitle: 'About and privacy',
+      metaDescription: 'Why garret exists, what the app does with your books, what this website measures, and the license and credits behind both.',
       description: 'Meet garret, a free writing studio for novelists, and learn about privacy in the app and on this website.',
       purpose: 'Why garret exists',
       purposeText: 'garret brings your manuscript, story planning, research, and revisions together. Your books stay on your own device. No subscription, no account, and no paid features.',
@@ -146,6 +152,8 @@ export const pages = {
   de: {
     downloads: {
       title: 'Hol dir garret für dein Gerät.',
+      documentTitle: 'Download für Linux, Windows, macOS und Android',
+      metaDescription: 'Lade garret herunter, das kostenlose Schreibprogramm für Romane: für Linux, Windows, macOS und Android, mit signierten Prüfsummen und Installationshinweisen.',
       description: 'Ein Platz für dein nächstes Kapitel. Wähle den Build, der zu deinem System passt.',
       alpha: 'Frühe Alpha-Version. Sichere deine Arbeit, bevor du eine neue Version ausprobierst.',
       version: 'Aktuelle Version',
@@ -213,6 +221,8 @@ export const pages = {
     guide: {
       contents: 'Auf dieser Seite',
       title: 'Beginne mit einer Szene.',
+      documentTitle: 'Anleitung: installieren, Entwurf importieren, sichern',
+      metaDescription: 'Installiere garret, lege ein Buch an oder importiere einen Word-Entwurf, schreibe die erste Szene und sichere dein Buch. Mit eigenen Schritten für Android.',
       description: 'Installiere garret, öffne ein Buch und sichere deine Arbeit beim Schreiben.',
       install: 'Installiere garret',
       installText: 'Wähle dein Gerät auf der Downloadseite und installiere das Paket für dein System. Portable Archive gibt es weiterhin: Entpacke das gesamte Archiv und halte seine Dateien zusammen. Zum Aktualisieren schließt du garret und installierst das neuere Paket nach einer Sicherung über das alte. Installiere unter Android die APK und lies die Android-Anleitung der Version.',
@@ -266,6 +276,8 @@ export const pages = {
     about: {
       contents: 'Auf dieser Seite',
       title: 'Über garret.',
+      documentTitle: 'Über garret und Datenschutz',
+      metaDescription: 'Warum es garret gibt, was die App mit deinen Büchern macht, was diese Website misst und welche Lizenz und Nachweise dahinterstehen.',
       description: 'Lerne garret kennen, ein kostenloses Schreibstudio für alle, die Romane schreiben, und erfahre mehr zum Datenschutz in der App und auf dieser Website.',
       purpose: 'Warum es garret gibt',
       purposeText: 'garret bringt dein Manuskript, Planung, Recherche und Überarbeitung zusammen. Deine Bücher bleiben auf deinem eigenen Gerät. Ohne Abo, Konto oder kostenpflichtige Funktionen.',

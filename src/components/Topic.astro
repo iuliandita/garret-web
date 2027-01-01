@@ -1,0 +1,28 @@
+---
+import BrandText from './BrandText.astro';
+import Contents from './Contents.astro';
+import Sections from './Sections.astro';
+import TopicLinks from './TopicLinks.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { topicCopy, walkthroughs, type TopicId } from '../content/topics';
+import { copy, pageUrl, type Locale } from '../content';
+interface Props { locale: Locale; topic: TopicId }
+const { locale, topic } = Astro.props;
+const t = topicCopy[locale];
+const page = t.topics[topic];
+const related = (['features', ...walkthroughs] as TopicId[]).filter(id => id !== topic);
+---
+<SiteLayout locale={locale} title={page.documentTitle} description={page.description} path={topic} crumb={page.label}>
+  <div class="wrap">
+    <div class="page-heading"><h1>{page.title}</h1><p><BrandText text={page.intro} /></p></div>
+    <div class="reading-layout">
+      <Contents label={t.contents} items={page.sections} />
+      <div class="prose topic"><Sections locale={locale} sections={page.sections} /></div>
+    </div>
+  </div>
+  <section class="chapter wrap keep-reading" aria-labelledby="more">
+    <h2 id="more">{t.more}</h2>
+    <TopicLinks locale={locale} topics={related} />
+    <p class="closing-action"><a class="button" href={pageUrl(locale, 'downloads')}><BrandText text={copy[locale].hero.download} /></a></p>
+  </section>
+</SiteLayout>

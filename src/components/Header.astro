@@ -2,11 +2,11 @@
 import { Image } from 'astro:assets';
 import inkMark from '../../public/brand/garret-wordmark-ink.png';
 import paperMark from '../../public/brand/garret-wordmark-paper.png';
-import { copy, pageUrl, type Locale } from '../content';
+import { copy, pageUrl, type Locale, type Page } from '../content';
 import sun from '@tabler/icons/outline/sun.svg?raw';
 import moon from '@tabler/icons/outline/moon.svg?raw';
 import github from '@tabler/icons/outline/brand-github.svg?raw';
-interface Props { locale: Locale; path: string }
+interface Props { locale: Locale; path: Page }
 const { locale, path } = Astro.props;
 const t = copy[locale];
 const other = locale === 'en' ? 'de' : 'en';
@@ -17,7 +17,7 @@ const other = locale === 'en' ? 'de' : 'en';
     <Image class="paper-mark" src={paperMark} alt="garret" width={135} densities={[1, 2]} format="webp" quality={95} />
   </a>
   <nav aria-label={t.mainNavigation}>
-    <a href={pageUrl(locale) + '#studio'}>{t.nav.studio}</a>
+    <a href={pageUrl(locale, 'features')} aria-current={path === 'features' ? 'page' : undefined}>{t.nav.features}</a>
     <a href={pageUrl(locale, 'downloads')} aria-current={path === 'downloads' ? 'page' : undefined}>{t.nav.downloads}</a>
     <a href={pageUrl(locale, 'guide')} aria-current={path === 'guide' ? 'page' : undefined}>{t.nav.guide}</a>
   </nav>

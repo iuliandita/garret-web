@@ -2,11 +2,16 @@
 
 > garret is a free writing studio for novelists that works offline, without an account.
 
-garret keeps your manuscript, characters, research, and revisions in one place, and your books stay on your own device. Free software, GPL-3.0-or-later. Early alpha for Linux, Windows, macOS, and Android.
+garret keeps your manuscript, characters, research, and revisions in one place, and your books stay on your own device. Free software, GPL-3.0-or-later. No AI features. The interface is in English and German. Early alpha for Linux, Windows, macOS, and Android.
 
 ## Pages
 
 - [Home](https://usegarret.com/): A writing studio for the whole novel. Write offline, without an account.
+- [Features](https://usegarret.com/features/): The full list, from the first scene to the finished file.
+- [Plan a novel](https://usegarret.com/plan-a-novel/): Cast, story bible, timelines, and research, kept next to the scenes they describe.
+- [Work with an editor](https://usegarret.com/work-with-an-editor/): Send a Word file, get tracked changes back, and decide on each one.
+- [Publish a book](https://usegarret.com/publish-a-book/): Design the pages, check them, and export EPUB, Word, or a PDF proof.
+- [Questions](https://usegarret.com/faq/): Is garret free? Does it work offline, use AI, sync, or open Word files? Short answers about cost, privacy, platforms, backups, and export.
 - [Downloads](https://usegarret.com/downloads/): Get garret for Linux, Windows, macOS, or Android. Every feature is free.
 - [Guide](https://usegarret.com/guide/): Install garret, open a book, and keep a safe copy as you write.
 - [About](https://usegarret.com/about/): Why garret exists, and privacy in the app and on this website.
@@ -14,6 +19,11 @@ garret keeps your manuscript, characters, research, and revisions in one place, 
 ## Pages (Deutsch)
 
 - [Startseite](https://usegarret.com/de/): Ein Schreibstudio für den ganzen Roman. Schreibe offline und ohne Konto.
+- [Funktionen](https://usegarret.com/de/funktionen/): Die ganze Liste, von der ersten Szene bis zur fertigen Datei.
+- [Roman planen](https://usegarret.com/de/roman-planen/): Figuren, Story-Bibel, Zeitleisten und Recherche, direkt neben den Szenen, um die es geht.
+- [Mit dem Lektorat arbeiten](https://usegarret.com/de/lektorat-mit-word/): Word-Datei verschicken, nachverfolgte Änderungen zurückholen und über jede einzeln entscheiden.
+- [Buch veröffentlichen](https://usegarret.com/de/buch-veroeffentlichen/): Seiten gestalten, prüfen und als EPUB, Word oder PDF-Korrekturabzug exportieren.
+- [Fragen](https://usegarret.com/de/fragen/): Ist garret kostenlos? Geht es offline, nutzt es KI, synchronisiert es, öffnet es Word-Dateien? Kurze Antworten zu Kosten, Datenschutz, Geräten und Export.
 - [Downloads](https://usegarret.com/de/downloads/): Hol dir garret für dein Gerät. Alle Funktionen sind kostenlos.
 - [Anleitung](https://usegarret.com/de/guide/): Installiere garret, öffne ein Buch und sichere deine Arbeit beim Schreiben.
 - [Über garret](https://usegarret.com/de/about/): Warum es garret gibt und Datenschutz in der App und auf dieser Website.

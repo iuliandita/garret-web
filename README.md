@@ -4,7 +4,7 @@ The website for [garret](https://github.com/iuliandita/garret), a free, local-fi
 
 Primary domain: [usegarret.com](https://usegarret.com).
 
-The Manuscript site is built with Astro, TypeScript, and native CSS. English and German pages cover the studio, downloads, getting started, and privacy. The main download suggests a platform without hiding other choices. Theme selection and image enlargement are progressive enhancements; reading and downloading work without JavaScript.
+The Manuscript site is built with Astro, TypeScript, and native CSS. English and German pages cover features, planning, editorial review, publishing, common questions, downloads, getting started, and privacy. The main download suggests a platform without hiding other choices. Theme selection and image enlargement are progressive enhancements; reading and downloading work without JavaScript.
 
 Published at [usegarret.com](https://usegarret.com), with English and German pages. The www host redirects to the root while preserving paths and queries.
 
@@ -29,7 +29,7 @@ bun run check:output
 bun run preview
 ```
 
-Default builds are previews: noindex, disallowed crawling, no official canonical URLs, and an empty sitemap. For the official site only, run `SITE_ENV=production bun run build`. Production builds emit canonical URLs, language alternates, social metadata, application structured data, and the eight-page sitemap. Search and browsing crawlers can read the production site; GPTBot and CCBot are disallowed separately. These are crawler requests, not access controls.
+Default builds are previews: noindex, disallowed crawling, no official canonical URLs, and an empty sitemap. For the official site only, run `SITE_ENV=production bun run build`. Production builds emit canonical URLs, language alternates, social metadata, application structured data, breadcrumb and question structured data, and a sitemap of every indexable page. The production robots file allows all crawlers; previews disallow them. These are crawler requests, not access controls.
 
 Release links are curated in `src/data/releases.ts`. Check the actual release assets before updating them. A null platform asset shows an honest release-listing fallback. macOS keeps separate Apple Silicon and Intel choices.
 

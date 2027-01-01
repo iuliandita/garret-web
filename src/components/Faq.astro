@@ -1,0 +1,34 @@
+---
+import Answer from './Answer.astro';
+import BrandText from './BrandText.astro';
+import Contents from './Contents.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { topicCopy } from '../content/topics';
+import type { Locale } from '../content';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const { contents, faq } = topicCopy[locale];
+const structured = {
+  '@type': 'FAQPage',
+  inLanguage: locale,
+  mainEntity: faq.groups.flatMap(group => group.questions).map(item => ({
+    '@type': 'Question', name: item.question, acceptedAnswer: { '@type': 'Answer', text: item.answer.join(' ') },
+  })),
+};
+---
+<SiteLayout locale={locale} title={faq.documentTitle} description={faq.description} path="faq" crumb={faq.label} structured={[structured]}>
+  <div class="wrap">
+    <div class="page-heading"><h1>{faq.title}</h1><p>{faq.intro}</p></div>
+    <div class="reading-layout">
+      <Contents label={contents} items={faq.groups} />
+      <div class="prose questions">
+        {faq.groups.map(group =>
+          <section id={group.id}>
+            <h2>{group.title}</h2>
+            {group.questions.map(item => <div id={item.id}><h3><BrandText text={item.question} /></h3><Answer locale={locale} question={item} /></div>)}
+          </section>
+        )}
+      </div>
+    </div>
+  </div>
+</SiteLayout>
