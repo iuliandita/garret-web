@@ -9,7 +9,7 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = pages[locale].guide;
 ---
-<SiteLayout locale={locale} title={copy[locale].nav.guide} description={t.description} path="guide">
+<SiteLayout locale={locale} title={t.documentTitle} description={t.metaDescription} path="guide">
   <div class="wrap">
     <div class="page-heading"><h1>{t.title}</h1><p><BrandText text={t.description} /></p><p><a href="#android">{t.androidJump}</a></p></div>
     <div class="reading-layout">

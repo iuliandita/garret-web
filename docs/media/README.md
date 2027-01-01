@@ -15,6 +15,8 @@ Production copies live under `public/brand/` and `public/images/`. Additional re
 
 The hero and Android editor use original light/dark captures. The desktop feature slides use the same light-theme originals in both website themes. The originals retain their actual application theme; they are not recolored. Alternative text describes each displayed state.
 
+The features and walkthrough pages also use `cast.png`, `outline.png`, `pdf.png`, `revision.png`, and `statistics.png`: Linux captures of the published 0.0.11 alpha, copied without modification from the application gallery on January 1, 2027. They reuse `editor-light.png`, `appearances.png`, `timeline.png`, `review.png`, `comments.png`, `history.png`, and `epub.png`, which are identical to that gallery.
+
 The desktop feature slides use `formatting.png`, `appearances.png`, `review.png`, `epub.png`, and `history.png`.
 
 OS symbols come from Tabler Icons under the MIT license; its notice is included in `public/licenses/tabler.txt`.

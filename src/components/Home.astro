@@ -7,13 +7,24 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import Screenshot from './Screenshot.astro';
 import OsIcon from './OsIcon.astro';
 import FeatureCarousel from './FeatureCarousel.astro';
+import FeatureList from './FeatureList.astro';
+import TopicLinks from './TopicLinks.astro';
+import Answer from './Answer.astro';
 import { release, type Platform } from '../data/releases';
 import { copy, pageUrl, type Locale } from '../content';
+import { topicCopy, walkthroughs } from '../content/topics';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = copy[locale];
+const { home, faq } = topicCopy[locale];
+const allQuestions = faq.groups.flatMap(group => group.questions);
+const questions = home.questions.ids.map(id => {
+  const question = allQuestions.find(item => item.id === id);
+  if (!question) throw new Error(`Unknown question: ${id}`);
+  return question;
+});
 ---
-<SiteLayout locale={locale} title={t.hero.title} description={t.hero.description}>
+<SiteLayout locale={locale} title={home.documentTitle} description={home.description}>
   <section class="hero wrap" aria-labelledby="headline">
     <div>
       <h1 id="headline">{t.hero.title}</h1>
@@ -45,7 +56,17 @@ const t = copy[locale];
     </div>
     <Image class="notebook-art" src={notebook} alt="" width={768} format="webp" quality={80} loading="lazy" />
   </section>
+  <section class="chapter wrap book-kinds" aria-labelledby="kinds">
+    <div><h2 id="kinds">{home.kinds.title}</h2><p>{home.kinds.intro}</p></div>
+    <FeatureList items={home.kinds.items} />
+  </section>
   <FeatureCarousel locale={locale} />
+  <section class="chapter wrap deeper" aria-labelledby="deeper">
+    <h2 id="deeper">{home.deeper.title}</h2>
+    <p>{home.deeper.intro}</p>
+    <TopicLinks locale={locale} topics={walkthroughs} />
+    <p class="section-link"><a href={pageUrl(locale, 'features')}>{home.allFeatures}</a></p>
+  </section>
   <section class="chapter wrap ownership">
     <Image class="ownership-art" src={ownership} alt="" width={512} format="webp" quality={80} loading="lazy" />
     <div><h2>{t.ownership.title}</h2><p class="promise">{t.ownership.description}</p><p>{t.ownership.backup}</p><a href={pageUrl(locale, 'guide') + '#backup'}>{t.ownership.link}</a></div>
@@ -53,6 +74,13 @@ const t = copy[locale];
   <section class="chapter wrap phone">
     <div><h2>{t.android.title}</h2><p><BrandText text={t.android.description} /></p><a href={pageUrl(locale, 'downloads') + '#android'}><BrandText text={t.android.download} /></a></div>
     <Screenshot locale={locale} src="/images/android-editor-light.png" darkSrc="/images/android-editor-dark.png" alt={t.android.alt} darkAlt={t.android.darkAlt} width={1080} height={2400} sizes="280px" caption={t.android.caption} />
+  </section>
+  <section class="chapter wrap home-questions" aria-labelledby="questions">
+    <h2 id="questions">{home.questions.title}</h2>
+    <div>
+      {questions.map(question => <details><summary><h3><BrandText text={question.question} /></h3></summary><Answer locale={locale} question={question} /></details>)}
+      <p class="section-link"><a href={pageUrl(locale, 'faq')}>{home.questions.all}</a></p>
+    </div>
   </section>
   <figure class="testimonial wrap" id="testimonial" aria-label={t.testimonial.label}>
     <blockquote lang="en"><p><q>It’s definitely a great tool for beginning writers, but a welcome tool for experienced writers wanting to keep everything organized and to industry writing standards.</q></p></blockquote>

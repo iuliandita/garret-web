@@ -1,0 +1,12 @@
+---
+import { topicCopy, type TopicId } from '../content/topics';
+import { pageUrl, type Locale } from '../content';
+interface Props { locale: Locale; topics: readonly TopicId[] }
+const { locale, topics } = Astro.props;
+---
+<ul class="topic-links">
+  {topics.map(id => {
+    const topic = topicCopy[locale].topics[id];
+    return <li><h3><a href={pageUrl(locale, id)}>{topic.label}</a></h3><p>{topic.teaser}</p></li>;
+  })}
+</ul>

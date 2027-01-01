@@ -11,7 +11,7 @@ const { locale } = Astro.props;
 const t = pages[locale].downloads;
 const published = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(release.published));
 ---
-<SiteLayout locale={locale} title={copy[locale].nav.downloads} description={t.description} path="downloads">
+<SiteLayout locale={locale} title={t.documentTitle} description={t.metaDescription} path="downloads">
   <div class="wrap">
     <div class="page-heading">
       <h1>{t.title}</h1><p><BrandText text={t.description} /></p>

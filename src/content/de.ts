@@ -1,10 +1,11 @@
 import type { Copy } from './en';
 
 export const de = {
-  nav: { studio: 'Das Studio', downloads: 'Downloads', guide: 'Anleitung', source: 'Quellcode' },
+  nav: { features: 'Funktionen', downloads: 'Downloads', guide: 'Anleitung', source: 'Quellcode' },
   mainNavigation: 'Hauptnavigation',
   languageLabel: 'DE, Auf Deutsch lesen',
   footerNavigation: 'Weitere Informationen',
+  footerTopics: 'Mehr über garret',
   skip: 'Zum Inhalt springen',
   home: 'garret Startseite',
   themeToggle: { light: 'Zum hellen Modus wechseln', dark: 'Zum dunklen Modus wechseln' },
