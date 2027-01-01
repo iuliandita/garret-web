@@ -1,0 +1,5 @@
+---
+interface Props { label: string; items: readonly { id: string; title: string }[] }
+const { label, items } = Astro.props;
+---
+<nav class="page-contents" aria-label={label}><details data-page-contents open><summary>{label}</summary><ul>{items.map(item => <li><a href={'#' + item.id}>{item.title}</a></li>)}</ul></details></nav>

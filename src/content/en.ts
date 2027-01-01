@@ -1,8 +1,9 @@
 export const en = {
-  nav: { studio: 'The studio', downloads: 'Downloads', guide: 'Guide', source: 'Source code' },
+  nav: { features: 'Features', downloads: 'Downloads', guide: 'Guide', source: 'Source code' },
   mainNavigation: 'Main navigation',
   languageLabel: 'EN, Read in English',
   footerNavigation: 'Further information',
+  footerTopics: 'More about garret',
   skip: 'Skip to content',
   home: 'garret home',
   themeToggle: { light: 'Switch to light mode', dark: 'Switch to dark mode' },

@@ -1,0 +1,19 @@
+---
+import BrandText from './BrandText.astro';
+import Screenshot from './Screenshot.astro';
+import FeatureList from './FeatureList.astro';
+import type { TopicSection } from '../content/topics';
+import { pageUrl, type Locale } from '../content';
+interface Props { locale: Locale; sections: readonly TopicSection[] }
+const { locale, sections } = Astro.props;
+---
+{sections.map(section =>
+  <section id={section.id}>
+    <h2>{section.title}</h2>
+    {section.text.map(text => <p><BrandText text={text} /></p>)}
+    {section.steps && <ol>{section.steps.map(step => <li><BrandText text={step} /></li>)}</ol>}
+    {section.points && <FeatureList items={section.points} />}
+    {section.shot && <Screenshot locale={locale} {...section.shot} sizes="(max-width: 750px) calc(100vw - 40px), 760px" />}
+    {section.link && <p class="section-link"><a href={pageUrl(locale, section.link.page) + (section.link.hash ? '#' + section.link.hash : '')}><BrandText text={section.link.label} /></a></p>}
+  </section>
+)}

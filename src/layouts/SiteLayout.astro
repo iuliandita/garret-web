@@ -1,11 +1,12 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { copy, pageUrl, type Locale } from '../content';
+import { copy, pageUrl, type Locale, type Page } from '../content';
+import { topicCopy } from '../content/topics';
 import { release } from '../data/releases';
 import '../styles/site.css';
-interface Props { locale: Locale; title: string; description: string; path?: string; noindex?: boolean }
-const { locale, title, description, path = '', noindex = false } = Astro.props;
+interface Props { locale: Locale; title: string; description: string; path?: Page; noindex?: boolean; crumb?: string; structured?: object[] }
+const { locale, title, description, path = '', noindex = false, crumb, structured = [] } = Astro.props;
 const t = copy[locale];
 const documentTitle = title.replace(/\.$/, '') + ' | garret';
 const production = import.meta.env.SITE_ENV === 'production' && !noindex;
@@ -20,7 +21,10 @@ const application = {
   applicationCategory: 'BusinessApplication',
   operatingSystem: 'Linux, Windows, macOS, Android',
   softwareVersion: release.tag.slice(1),
-  description: t.hero.description,
+  description: topicCopy[locale].home.description,
+  featureList: topicCopy[locale].topics.features.sections.flatMap(section => section.points ?? []).map(point => point.title),
+  screenshot: root + '/images/editor-light.png',
+  author: { '@type': 'Person', name: 'Iulian Dita', url: 'https://iuliandita.com/' },
   url: root + pageUrl(locale),
   inLanguage: locale,
   downloadUrl: root + pageUrl(locale, 'downloads'),
@@ -29,6 +33,15 @@ const application = {
   sameAs: ['https://github.com/iuliandita/garret'],
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
 };
+const graph = [
+  ...(path === '' ? [{ '@type': 'WebSite', name: 'garret', url: root + pageUrl(locale), inLanguage: locale }] : []),
+  ...(crumb ? [{ '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'garret', item: root + pageUrl(locale) },
+    { '@type': 'ListItem', position: 2, name: crumb, item: canonical },
+  ] }] : []),
+  ...structured,
+];
+const jsonLd = (data: object) => JSON.stringify(data).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang={locale}>
@@ -54,7 +67,8 @@ const application = {
       <meta property="og:image:alt" content={cardAlt} />
       <meta name="twitter:image" content={card} />
       <meta name="twitter:image:alt" content={cardAlt} />
-      <script type="application/ld+json" set:html={JSON.stringify(application).replace(/</g, '\\u003c')} />
+      <script type="application/ld+json" set:html={jsonLd(application)} />
+      {graph.length > 0 && <script type="application/ld+json" set:html={jsonLd({ '@context': 'https://schema.org', '@graph': graph })} />}
     </>}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="garret" />

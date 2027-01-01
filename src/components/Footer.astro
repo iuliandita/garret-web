@@ -2,11 +2,18 @@
 import BrandText from './BrandText.astro';
 import Mail from './Mail.astro';
 import { copy, pageUrl, type Locale } from '../content';
+import { topicCopy, walkthroughs } from '../content/topics';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = copy[locale];
+const { faq, topics } = topicCopy[locale];
 ---
 <footer class="site-footer wrap">
+  <nav class="footer-topics" aria-label={t.footerTopics}>
+    <a href={pageUrl(locale, 'features')}>{topics.features.label}</a>
+    {walkthroughs.map(id => <a href={pageUrl(locale, id)}>{topics[id].label}</a>)}
+    <a href={pageUrl(locale, 'faq')}>{faq.label}</a>
+  </nav>
   <p>{t.footer.license} <a href="https://github.com/iuliandita/garret/blob/develop/COPYING">{t.footer.licenseName}</a>.</p>
   <nav aria-label={t.footerNavigation}>
     <a href={pageUrl(locale, 'about')}><BrandText text={t.footer.about} /></a>

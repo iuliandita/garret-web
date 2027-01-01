@@ -1,0 +1,10 @@
+---
+import BrandText from './BrandText.astro';
+import type { Question } from '../content/topics';
+import { pageUrl, type Locale } from '../content';
+interface Props { locale: Locale; question: Question }
+const { locale, question } = Astro.props;
+const { link } = question;
+---
+{question.answer.map(text => <p><BrandText text={text} /></p>)}
+{link && <p class="section-link"><a href={pageUrl(locale, link.page) + (link.hash ? '#' + link.hash : '')}><BrandText text={link.label} /></a></p>}
