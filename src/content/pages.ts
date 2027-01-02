@@ -162,7 +162,7 @@ export const pages = {
       changes: 'Neu in 0.0.13',
       changesList: [
         'Bilder und ihre Bildunterschriften lassen sich jeweils links, mittig oder rechts platzieren. Bis Version 0.0.12 lässt sich eine Szene mit links oder rechts platziertem Bild oder Bildtext nicht öffnen.',
-        'Text in Seitenleisten, Kommentaren, Figuren und Zeitleiste bleibt erhalten, während ein Buch lädt, speichert oder schließt, oder garret fragt vor dem Verwerfen nach.',
+        'Dein Text in Seitenleisten, Kommentaren, Figurenprofilen und der Zeitleiste bleibt beim Laden, Speichern und Schließen eines Buchs erhalten. Falls garret ihn verwerfen muss, fragt es dich vorher.',
         'Importe aus Word und Markdown behalten mehr Text und Notizen und nennen, was fehlt, und jede angebotene Buchschrift wird in den PDF-Andruck eingebettet.',
       ],
       olderNotes: 'Frühere Versionshinweise',
